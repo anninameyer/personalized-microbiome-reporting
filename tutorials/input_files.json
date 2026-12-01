@@ -1,0 +1,9 @@
+{
+  "metadata": "sd_metadata.xlsx",
+  "language_metadata": "20250331_all_samples_with_language_sourdough_name_flour_nans_replaced.xlsx",
+  "distance_features": "20250306_combined_features_ITS_16S_reports_all_sourdoughs.csv",
+  "annotated_features": "20250306_combined_features_ITS_16S_reports_with_provenance_and_species_annotation.csv",
+  "clusters": "20250424_dada_cleaned6_with_5_clusters.csv",
+  "positive_indicators": "positive_indicator_taxa_by_cluster.json",
+  "negative_indicators": "negative_indicator_taxa_by_cluster.json"
+}

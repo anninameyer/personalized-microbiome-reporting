@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthFerm sourdough report — {{ sample_code }}</title>
+  <style>
+    /* A single A4 sheet. Keep dimensions here when adapting the print layout. */
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 210mm; height: 297mm; }
+    body {
+      padding: 7mm;
+      color: #3d2b1f;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 7pt;
+      line-height: 1.2;
+      background: #f4f3ef url('assets/SD_bubbles.png') center / cover;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .sheet {
+      height: 283mm;
+      padding: 3mm;
+      border-radius: 4mm;
+      background: rgba(255, 255, 255, .97);
+      display: grid;
+      grid-template-rows: 22mm 110mm minmax(0, 1fr) 9mm;
+      gap: 2mm;
+    }
+    p, h1, h2, h3, figure { margin: 0; }
+    h1, h2, h3 { color: #006b6b; }
+    a { color: #005c88; }
+    header { display: grid; grid-template-columns: 20mm 1fr 30mm; gap: 3mm; align-items: center; }
+    .qr { width: 16mm; height: 16mm; }
+    .qr-link { display: block; font-size: 6pt; text-align: center; }
+    .heading { text-align: center; }
+    h1 { font-size: 16pt; line-height: 1.1; }
+    .partners { display: flex; justify-content: center; align-items: center; gap: 3mm; margin-top: 2mm; }
+    .partners img { height: 5mm; width: auto; }
+    .project-logo { width: 28mm; }
+    .panel { border: .25mm solid #006b6b; border-radius: 3mm; padding: 2mm; min-height: 0; }
+    .overview { display: grid; grid-template-rows: 5mm 49mm 36mm minmax(0, 1fr); gap: 1mm; }
+    .overview > h2 { font-size: 10pt; text-align: center; }
+    .overview-top { display: grid; grid-template-columns: 30% 27% 43%; min-height: 0; }
+    .intro { padding-right: 2mm; font-size: 6.8pt; }
+    .intro p { margin-bottom: 1.6mm; }
+    h3 { font-size: 8pt; line-height: 1.1; text-align: center; margin-bottom: 1mm; }
+    .figure { display: flex; flex-direction: column; min-height: 0; }
+    .figure img { width: 100%; height: 43mm; object-fit: contain; min-height: 0; }
+    .measurements { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; min-height: 0; }
+    .measurements img { height: 31mm; }
+    .caption { font-size: 6.4pt; line-height: 1.15; }
+    .fingerprints { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; min-height: 0; }
+    .fingerprint { display: flex; flex-direction: column; gap: 1.2mm; }
+    .fingerprint h2 { font-size: 10pt; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+    .fingerprint .description { font-size: 6.8pt; text-align: center; }
+    .composition { width: 100%; height: 47mm; object-fit: contain; }
+    .summary { font-size: 7pt; line-height: 1.25; margin-top: auto; }
+    .taxa-row { display: grid; grid-template-columns: 15mm 1fr; gap: 2mm; align-items: start; }
+    .learn-more { width: 15mm; margin-top: 1mm; }
+    .taxa-list { font-size: 6.7pt; line-height: 1.18; padding-left: 3mm; margin: 0; }
+    .taxa-list li { overflow-wrap: anywhere; }
+    .indicators { font-size: 6.5pt; }
+    footer { font-size: 6pt; line-height: 1.15; text-align: center; }
+    footer p { margin-bottom: 1mm; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <a class="qr-link" href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">
+        <img class="qr" src="assets/custom_gpt_qr.png" alt="QR code for Dough-Pro">
+        Chat with Dough-Pro
+      </a>
+      <div class="heading">
+        <h1>Citizen Science — Sourdough Report</h1>
+        <div class="partners">
+          <span>HealthFerm Citizen Science</span>
+          <img src="assets/Logo_FSB_original.png" alt="Food Systems Biotechnology">
+          <img src="assets/eth_logo_kurz_pos.png" alt="ETH Zurich">
+        </div>
+      </div>
+      <img class="project-logo" src="assets/HF_logo.png" alt="HealthFerm">
+    </header>
+
+    <!-- A–D: contextual comparisons. All PNGs become embedded data URIs. -->
+    <section class="overview panel">
+      <h2>{{ sourdough_name_3 }} ({{ sample_code }}) — meet your reference cohort</h2>
+      <div class="overview-top">
+        <div class="intro">
+          <p><strong>Hello Sourdough Enthusiast!</strong></p>
+          <p>Discover how {{ sourdough_name_1 }} compares with other sourdoughs.</p>
+          <p><strong>Relatives:</strong> the six samples with the most similar combined bacterial and yeast profiles.</p>
+          <p><strong>Practices:</strong> compare your feeding routine with cohort and same-flour medians.</p>
+          <p><strong>Characteristics:</strong> explore acidity, age and culturable microbial abundance.</p>
+          <p><strong>Fingerprints:</strong> meet the bacteria and yeasts shaping your sourdough.</p>
+        </div>
+        <figure class="figure">
+          <h3>A) Microbiome relatives</h3>
+          <img src="data:image/png;base64,{{ fig1_A }}" alt="Locations of the cohort, selected sample and closest microbiome relatives">
+        </figure>
+        <figure class="figure">
+          <h3>B) Fermentation practices</h3>
+          <img src="data:image/png;base64,{{ fig1_B }}" alt="Practice values compared with cohort and same-flour medians">
+        </figure>
+      </div>
+      <div class="measurements">
+        <figure class="figure">
+          <h3>C) Acidity and age</h3>
+          <img src="data:image/png;base64,{{ fig2_A }}" alt="Cohort acidity and age distributions, with personal values where measured">
+        </figure>
+        <figure class="figure">
+          <h3>D) Culturable yeast and bacteria</h3>
+          <img src="data:image/png;base64,{{ fig2_B }}" alt="Cohort culturable abundance distributions, with personal values where measured">
+        </figure>
+      </div>
+      <p class="caption"><strong>A)</strong> Relatives are chosen by microbiome similarity, independently of geography; unavailable coordinates are omitted.
+        <strong>B)</strong> Each axis has its own range; the plot is descriptive, not a quality score.
+        <strong>C–D)</strong> Grey histograms show the cohort; orange lines show measured personal values. “Not measured” means no personal value is available. CFU/g describes culturable abundance.</p>
+    </section>
+
+    <!-- E–F: marker-specific proportions and shared community class. -->
+    <div class="fingerprints">
+      <section class="fingerprint panel">
+        <h2>{{ sourdough_name_possessive_2 }} bacterial fingerprint</h2>
+        <p class="description">Bacteria contribute to sourdough acidification.</p>
+        <img class="composition" src="data:image/png;base64,{{ fig3_A }}" alt="Bacterial composition: five class means and the personal sample">
+        <p class="caption"><strong>E)</strong> The first five bars show mean bacterial composition in each class; the final bar is your sample. Up to {{ max_display_taxa }} taxa are shown separately; remaining taxa are grouped as “Other taxa”. Each bar totals 100% within bacteria.</p>
+        <p class="summary">{{ sourdough_name_3 }} belongs to <strong>Sourdough Class {{ sample_cluster }}</strong>.
+          In this class, the rounded mean counts are <strong>{{ bac_high_abundant_species }} dominant</strong> (≥5%) and
+          <strong>{{ bac_low_abundant_species }} supporting</strong> (&gt;0% and &lt;5%) bacterial taxa:
+          <strong>{{ bacterial_species_total }} in total</strong>. These are class summaries, not your sample's richness.</p>
+        <p class="indicators"><strong>Class-associated bacteria:</strong> {{ positive_16S_taxa_text }}.</p>
+        <p><strong>Bacteria detected in your sample</strong> (up to eight):</p>
+        <div class="taxa-row">
+          <a href="https://healthferm.eu/healthferm-community/faq"><img class="learn-more" src="assets/learn_more.png" alt="Learn more about your report"></a>
+          <ul class="taxa-list">{{ top_taxa_text_16S | safe }}</ul>
+        </div>
+      </section>
+      <section class="fingerprint panel">
+        <h2>{{ sourdough_name_possessive_2 }} yeast fingerprint</h2>
+        <p class="description">Yeasts contribute to sourdough leavening.</p>
+        <img class="composition" src="data:image/png;base64,{{ fig4_A }}" alt="Yeast composition: five class means and the personal sample">
+        <p class="caption"><strong>F)</strong> The first five bars show mean yeast composition in each class; the final bar is your sample. Up to {{ max_display_taxa }} taxa are shown separately; remaining taxa are grouped as “Other taxa”. Each bar totals 100% within yeasts.</p>
+        <p class="summary">Your sample's shared bacterial-and-yeast community class is <strong>{{ sample_cluster }}</strong>.
+          In this class, the rounded mean counts are <strong>{{ yeast_high_abundant_species }} dominant</strong> (≥5%) and
+          <strong>{{ yeast_low_abundant_species }} supporting</strong> (&gt;0% and &lt;5%) yeast taxa:
+          <strong>{{ yeast_species_total }} in total</strong>. Individual samples within the class can differ.</p>
+        <p><strong>Yeasts detected in your sample</strong> (up to eight):</p>
+        <div class="taxa-row">
+          <a href="https://healthferm.eu/healthferm-community/faq"><img class="learn-more" src="assets/learn_more.png" alt="Learn more about your report"></a>
+          <ul class="taxa-list">{{ top_taxa_text_ITS | safe }}</ul>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Questions? Visit the <a href="https://healthferm.eu/healthferm-community/faq">HealthFerm FAQ</a>,
+        <a href="https://healthferm.eu/news-and-events/blog">explanatory blog posts</a>, or optional <a href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">Dough-Pro assistant</a>.</p>
+      <p>Thanks for participating! HealthFerm • Report code: {{ sample_code }} • Original report concept: Annina R. Meyer, ETH Zurich.</p>
+    </footer>
+  </main>
+</body>
+</html>

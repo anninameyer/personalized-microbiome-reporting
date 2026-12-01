@@ -1,0 +1,16 @@
+# Tutorial environment: Python 3.11–3.13. No QIIME 2 installation required.
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.12,<2
+matplotlib>=3.8,<4
+seaborn>=0.13,<0.14
+Jinja2>=3.1,<4
+openpyxl>=3.1,<4
+papermill>=2.6,<3
+nbclient>=0.10,<1
+nbformat>=5.10,<6
+ipykernel>=6.29,<8
+jupyterlab>=4.2,<5
+# Chromium is installed separately: python -m playwright install chromium
+playwright>=1.49,<2
+pypdf>=5,<7

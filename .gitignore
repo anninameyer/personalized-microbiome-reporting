@@ -1,3 +1,56 @@
+# Local coding-agent instructions, configuration, skills and session state
+.codex/
+.agents/
+.agent/
+.skills/
+.claude/
+.gemini/
+.cursor/
+.windsurf/
+.continue/
+.mcp/
+.mcp.json
+.cursorrules
+.cursorignore
+.windsurfrules
+.aider*
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt].*.[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].*.[Mm][Dd]
+[Cc][Oo][Dd][Ee][Xx].[Mm][Dd]
+[Cc][Oo][Dd][Ee][Xx].*.[Mm][Dd]
+[Cc][Ll][Aa][Uu][Dd][Ee].[Mm][Dd]
+[Cc][Ll][Aa][Uu][Dd][Ee].*.[Mm][Dd]
+[Gg][Ee][Mm][Ii][Nn][Ii].[Mm][Dd]
+[Gg][Ee][Mm][Ii][Nn][Ii].*.[Mm][Dd]
+[Ss][Kk][Ii][Ll][Ll].[Mm][Dd]
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+
+# Maintainer-only review records and development checks
+/VALIDATION.md
+/requirements-tested.txt
+/scripts/
+/tests/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local environment and generated report artifacts
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+tutorials/outputs/
+tutorials/executed_notebooks/
+tutorials/tutorial_english_report_*.html
+tutorials/html_tests/
+tmp/
+
 # Logs
 logs
 *.log
