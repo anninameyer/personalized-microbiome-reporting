@@ -8,7 +8,7 @@ The DOI placeholder will be replaced when the preprint is available.
 
 ## Start with a working report
 
-Download this repository (GitHub **Code → Download ZIP**, then extract it), or clone it. Open a terminal in the repository directory. Use Python 3.11–3.13 (`python3` if your system does not provide a `python` command):
+Download this repository (GitHub **Code → Download ZIP**, then extract it), or clone it. Open a terminal in the repository directory. Use Python 3.10–3.12 (3.12 recommended) (`python3` if your system does not provide a `python` command):
 
 ```bash
 python -m venv .venv
@@ -26,6 +26,8 @@ Or in Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
+The plotting packages are pinned to the original production versions. If you previously created a Python 3.13 environment, create a new environment using Python 3.12 before continuing.
+
 Then install the packages, register the notebook kernel, and install the PDF browser:
 
 ```bash
@@ -34,7 +36,7 @@ python -m ipykernel install --sys-prefix --name healthferm-reporting --display-n
 python -m playwright install chromium
 ```
 
-On Linux, missing browser system libraries can be installed with `python -m playwright install --with-deps chromium` (may require administrator privileges). HTML generation needs no browser installation, QIIME 2 environment, API key, chatbot account or internet connection after setup.
+On Linux, missing browser system libraries can be installed with `python -m playwright install --with-deps chromium` (may require administrator privileges). HTML generation needs no browser installation, QIIME 2 environment or chatbot account. To include the original CARTO background, enter your own key in the notebook’s `carto_api_key` parameter. Leaving it empty runs the complete tutorial with the original projected point plot, markers and legend, without background tiles; the notebook prints an explanatory notice.
 
 Launch Jupyter:
 
@@ -63,7 +65,7 @@ The production notebooks preserve the project-specific workflows and translated 
 
 ## Reuse
 
-Start with [the adaptation guide](tutorials/README.md#adapting-the-workflow-to-your-own-project). The workflow consumes **preprocessed** microbiome tables and existing class assignments; it does not process sequencing reads or infer new community classes. The English tutorial runs the complete workflow. The seven translated production workflows are separate from the tutorials and retain their historical dependencies.
+Start with [the adaptation guide](tutorials/README.md#adapting-the-workflow-to-your-own-project). The workflow consumes **preprocessed** microbiome tables and existing class assignments; it does not process sequencing reads or infer new community classes. The English tutorial retains the original production plotting code and exact HTML/CSS template. Core plotting dependency versions are pinned to the original environment to preserve sizing and text placement. The seven translated production workflows are separate from the tutorials and retain their historical dependencies.
 
 [requirements.txt](requirements.txt) lists the packages needed to run the tutorials. The notebooks check input compatibility and generated outputs as part of execution.
 

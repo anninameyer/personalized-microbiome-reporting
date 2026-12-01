@@ -1,164 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HealthFerm sourdough report — {{ sample_code }}</title>
-  <style>
-    /* A single A4 sheet. Keep dimensions here when adapting the print layout. */
-    @page { size: A4 portrait; margin: 0; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; width: 210mm; height: 297mm; }
-    body {
-      padding: 7mm;
-      color: #3d2b1f;
-      font-family: "DejaVu Sans", Arial, sans-serif;
-      font-size: 7pt;
-      line-height: 1.2;
-      background: #f4f3ef url('assets/SD_bubbles.png') center / cover;
-      print-color-adjust: exact;
-      -webkit-print-color-adjust: exact;
-    }
-    .sheet {
-      height: 283mm;
-      padding: 3mm;
-      border-radius: 4mm;
-      background: rgba(255, 255, 255, .97);
-      display: grid;
-      grid-template-rows: 22mm 110mm minmax(0, 1fr) 9mm;
-      gap: 2mm;
-    }
-    p, h1, h2, h3, figure { margin: 0; }
-    h1, h2, h3 { color: #006b6b; }
-    a { color: #005c88; }
-    header { display: grid; grid-template-columns: 20mm 1fr 30mm; gap: 3mm; align-items: center; }
-    .qr { width: 16mm; height: 16mm; }
-    .qr-link { display: block; font-size: 6pt; text-align: center; }
-    .heading { text-align: center; }
-    h1 { font-size: 16pt; line-height: 1.1; }
-    .partners { display: flex; justify-content: center; align-items: center; gap: 3mm; margin-top: 2mm; }
-    .partners img { height: 5mm; width: auto; }
-    .project-logo { width: 28mm; }
-    .panel { border: .25mm solid #006b6b; border-radius: 3mm; padding: 2mm; min-height: 0; }
-    .overview { display: grid; grid-template-rows: 5mm 49mm 36mm minmax(0, 1fr); gap: 1mm; }
-    .overview > h2 { font-size: 10pt; text-align: center; }
-    .overview-top { display: grid; grid-template-columns: 30% 27% 43%; min-height: 0; }
-    .intro { padding-right: 2mm; font-size: 6.8pt; }
-    .intro p { margin-bottom: 1.6mm; }
-    h3 { font-size: 8pt; line-height: 1.1; text-align: center; margin-bottom: 1mm; }
-    .figure { display: flex; flex-direction: column; min-height: 0; }
-    .figure img { width: 100%; height: 43mm; object-fit: contain; min-height: 0; }
-    .measurements { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; min-height: 0; }
-    .measurements img { height: 31mm; }
-    .caption { font-size: 6.4pt; line-height: 1.15; }
-    .fingerprints { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; min-height: 0; }
-    .fingerprint { display: flex; flex-direction: column; gap: 1.2mm; }
-    .fingerprint h2 { font-size: 10pt; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
-    .fingerprint .description { font-size: 6.8pt; text-align: center; }
-    .composition { width: 100%; height: 47mm; object-fit: contain; }
-    .summary { font-size: 7pt; line-height: 1.25; margin-top: auto; }
-    .taxa-row { display: grid; grid-template-columns: 15mm 1fr; gap: 2mm; align-items: start; }
-    .learn-more { width: 15mm; margin-top: 1mm; }
-    .taxa-list { font-size: 6.7pt; line-height: 1.18; padding-left: 3mm; margin: 0; }
-    .taxa-list li { overflow-wrap: anywhere; }
-    .indicators { font-size: 6.5pt; }
-    footer { font-size: 6pt; line-height: 1.15; text-align: center; }
-    footer p { margin-bottom: 1mm; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Title</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 0cm;
+        }
+        body {
+            color: #3D2B1F;
+            font-family: DejaVu, sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 21cm;
+            height: 29.7cm;
+            display: flex;
+            flex-direction: column;             
+            position: relative;             
+                        
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/SD_bubbles.png') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -2;
+        }                 
+        
+        
+        .content-wrapper {
+            background: white;             
+            width: 19.2cm; /* Ensure content stays within A4 size */
+            height: 28cm;
+            margin: auto; /* Center the content */
+            padding: 0.2cm;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            border-radius: 15px; /* Optional: Adds rounded corners */
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Ensures spacing between sections */
+        }
+
+        /* White background layers (static, independent from content) */
+        .background-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Keep backgrounds behind content */
+        }
+
+        .upper-section-bg {
+            background: white;
+            position: absolute;
+            width: 100%;
+            height: 50%; /* Covers the upper half */
+            border-radius: 15px 15px 0 0;
+        }
+
+        .lower-section-bg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%; /* Covers the lower half */
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .lower-left-bg, .lower-right-bg {
+            background: white;
+            width: 50%;
+            height: 100%;
+        }
+
+        .lower-left-bg {
+            border-radius: 0 0 0 15px;
+        }
+
+        .lower-right-bg {
+            border-radius: 0 0 15px 0;
+        }
+
+        /* Content Sections - Placed on top of white background */
+        .content {
+            position: relative;
+            z-index: 1; /* Ensures content is displayed on top of background */
+        }
+ 
+                                                         
+        header {
+            color: #006B6B;             
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 2px;
+            text-align: center;
+            height: 8%;
+            padding-top: 2px;
+            padding-bottom: 2px;
+                                                                
+        }
+        .logo {
+            max-width: 120px;
+            max-height: 130px;
+            margin-left: 25px; 
+            margin-bottom: 10px;  
+            margin-right: 10px;                                                  
+        }
+        .logo-2 {
+            max-width: 70px;
+            max-height: 70px;
+            margin-right: 45px;
+            margin-top: 5px;
+            margin-bottom: 5px;  
+            margin-left: 14px;                                                  
+        }                 
+        .content {
+            text-align: justify;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 92%;
+        }
+        .section_1 {
+            color: #006B6B;             
+            height: 24%; /* Each section takes 1/4 of the A4 page height */
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            box-sizing: border-box;
+            font-size: 11px;
+            margin-bottom: 0;
+            margin-top: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-left: 15px;             
+        }
+        .section_2 {
+            color: #006B6B;             
+            height: 18%; /* Each section takes 1/4 of the A4 page height */
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            box-sizing: border-box;
+            font-size: 11px;
+            margin-bottom: 0;
+            margin-top: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }                 
+        .section_3 {
+            color: #006B6B;             
+            height: 30%; /* Each section takes 1/4 of the A4 page height */
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            box-sizing: border-box;
+            font-size: 11px;
+            margin-bottom: 0;
+            margin-top: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }                                                   
+        .section_4 {
+            color: #006B6B;             
+            height: 10%; /* Each section takes 1/4 of the A4 page height */
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            box-sizing: border-box;
+            font-size: 11px;
+            margin-bottom: 0;
+            margin-top: 0;
+            padding-top: 0;
+            padding-bottom: 0;                                                                              
+            
+                         
+        }
+        .section_5 {
+            color: #006B6B;             
+            height: 10%; /* Each section takes 1/4 of the A4 page height */
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            box-sizing: border-box;
+            font-size: 11px;
+            margin-bottom: 0;
+            margin-top: 0;
+            padding-top: 0;
+            padding-bottom: 0;                                                                              
+            
+                         
+        }                 
+        .subsection {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;                                       
+        }
+        .section-layout {
+            display: flex;
+            justify-content: sapce-between;
+            align-items: flex-start;             
+            height: auto; /* Ensure section content does not exceed the section height */
+        }
+        .left-part {
+            color: #3D2B1F;                          
+            width: 35%;
+            font-size: 9px;
+            text-align: justify;
+            justify-content: top;
+            padding-right: 10px;
+            padding-bottom: 10px;
+            padding-top: 12px;               
+            /* Add text wrapping properties */
+            word-wrap: break-word;  /* Break long words onto a new line */
+            overflow-wrap: break-word;  /* Ensure text breaks in small containers */
+            hyphens: auto;  /* Automatically hyphenate words if needed */ 
+            -webkit-hyphens: auto;
+            -ms-hyphens: auto;  /* For older IE */
+                                                                                            
+        }
+                     
+        .middle-part {
+            width: 27%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-end;
+            flex-direction: column;
+            padding-left: 5px;
+            text-align: center;             
+                                     
+        }
+        .right-part {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-left: 0;                          
+        }
+        .figure-header {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1px;
+            padding-bottom: 1px;
+            padding-left: 10px;                          
+            font-size: 12px;
+            display: block;
+            width: 100%;
+            margin-top: 0; 
+            margin-left: 0;
+            align-items: center;                                      
+        }  
+        .figure-header-2 {
+            font-weight: bold;
+            text-align: center;             
+            font-size: 16px;
+            display: block;
+            width: 100%;
+            margin-top: 0;
+            margin-bottom: 5px;                                      
+        } 
+        .figure-header-3 {
+            font-weight: bold;
+            text-align: center;             
+            font-size: 16px;
+            display: block;
+            width: 100%;
+            margin-top: 7px;
+            margin-bottom: 3px;
+            padding-left: 10px;                                                   
+        }                                                
+        /* Optimize image scaling */
+        .middle-part img {
+            max-width: 97%; /* Prevent image overflow */
+            max-height: 95; /* Maintain aspect ratio */
+            object-fit: contain; /* Avoid stretching */
+            display: flex;
+            padding-bottom: 10px; /* Space between stacked images */                          
+        }
+         
+        .right-part img {
+            max-width: 92%; /* Prevent image overflow */
+            max-height: 5.6cm; /* Maintain aspect ratio, works mostly for with 90% but not for all */
+            object-fit: contain; /* Avoid stretching */
+            display: flex;
+            padding-bottom: 10px; /* Space between stacked images */                          
+        }                 
+        
+        .bottom-part img {
+            max-width: 93%; /* Prevent image overflow */
+            max-height: 90%; /* Maintain aspect ratio */
+            object-fit: contain; /* Avoid stretching */
+        }
+        .figure-container img {
+            max-width: 95%;
+            max-height: 90%;
+            object-fit: contain;
+            padding-bottom: 2px; /* Space between stacked images */             
+        } 
+        .figure-img-offset {
+            margin-left: 25px;  /* Or whatever spacing feels right */
+        }
+                                                                                    
+        .bottom-part {
+            display: flex;
+            justify-content: stretch;
+            align-items: flex-start;
+            width: 100%;
+            margin-top: 2px;
+            gap: 2px; /* Space between images */             
+        }
+        .bottom-part div {
+            width: 48%;
+            display: flex;
+            justify-content: normal;
+            patting-right: 2px;
+            patting-left: 2px;
+            patting-top: 2px;
+            patting-bottom: 2px;                                                    
+        }
+        .figure-container {
+            width: 66%; /* Left + Middle */
+            display: flex;
+            justify-content: normal;
+            align-items: center;
+            padding-right: 2px;
+        }
+        .figure-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-hight: 80%;             
+            max-width: 80%;
+                         
+        }                
+        .top-part {
+            color: #3D2B1F;             
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            font-size: 11px;
+            margin-top: 2px;
+            margin-bottom: 2px;
+            padding-top: 2px;
+            padding-bottom: 2px;                                                                 
+        }     
+        .container-text {
+            display: flex;
+            align-items: flex-start; /* Ensures both sections start at the top */
+            width: 100%;
+        }                             
+        .right-text {
+            color: #3D2B1F;             
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            font-size: 9px; 
+            align-items: flex-start; 
+            margin-left: 29px;
+            margin-right: 26px;
+            margin-top: 0;                                                               
+        }
+                         
+        .left-text {
+            color: #3D2B1F;             
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            font-size: 9px; 
+            align-items: flex-start;
+            margin-left: 15px;
+            margin-right: 15px;
+            margin-top: 0;
+        } 
+                                                                                 
+        .figure-description {
+            font-size: 10px;
+            text-align: left;
+            margin-bottom: 0px;
+            margin-top: 0px;             
+            color: #333;
+            padding-left: 12px;             
+        }                                          
+                                                          
+        .figure-legend-1 {
+            color: #3D2B1F;             
+            font-size: 9px;
+            margin-top: 5px;
+            font-style: italic;
+            margin-left: 250px;           
+        }
+        .figure-legend-2 {
+            color: #3D2B1F;             
+            font-size: 9px;
+            margin-top: 5px;
+            font-style: italic;
+            margin-left: 15px;
+            margin-right: 15px;                          
+        }
+        .figure-legend-3 {
+            color: #3D2B1F;             
+            font-size: 9px;
+            margin-top: 5px;
+            font-style: italic;
+            margin-left: 15px;
+            margin-right: 15px;
+            margin-bottom: 0;                                       
+        }
+        .figure-legend-4 {
+            color: #3D2B1F;             
+            font-size: 9px;
+            margin-top: 5px;
+            font-style: italic;
+            margin-left: 29px;
+            margin-right: 0px;
+            margin-bottom: 0;                                       
+        }
+        .figure-legend-5 {
+            color: #3D2B1F;             
+            font-size: 10px;
+            margin-top: 5px;
+            margin-left: 15px;
+            margin-right: 15px;
+            margin-bottom: 0;                                       
+        }                                                                    
+        footer {
+            color: #3D2B1F;             
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: black;
+            padding: 5px 0;  /* Add some vertical spacing */
+            
+        }
+        .header-bar {
+            position: absolute;
+            font-size: 10px;             
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 5px 0cm;
+        }
+        .header-date {
+            flex-grow: 1;
+            text-align: center;
+            padding-left: 170px;             
+        }
+        .logo-container {
+            display: flex;
+            gap: 10px;
+            padding-right: 25px;             
+        }
+        .header-logo {
+            height: 25px;
+            width: auto;
+            margin-right: 15px;             
+        }
+        
+
+        /* Positioning the footer at the bottom */
+        footer {
+            bottom: 0.28cm;
+            
+        }
+        /* Positioning the footer at the bottom */
+        footer-2 {
+            bottom: 0.13cm;
+            position: absolute;
+            color: rosybrown; /* Subtle color */
+            left: 30%;
+            font-size: 10px; /* Adjust size as needed */
+                                                                         
+            
+        }
+        /* Positioning the footer at the bottom */
+        header-qr {
+            top: 0.93cm;
+            position: absolute;
+            color: black; /* Subtle color */
+            left: 5%;
+            font-size: 12px; /* Adjust size as needed */
+                                                                         
+            
+        } 
+        /* Positioning the footer at the bottom */
+        bacteria-info {
+            top: 15.87cm;
+            position: absolute;
+            color: black; /* Subtle color */
+            left: 10%;
+            font-size: 10px; /* Adjust size as needed */
+                                                                            
+        }
+        /* Positioning the footer at the bottom */
+        yeast-info {
+            top: 15.87cm;
+            position: absolute;
+            color: black; /* Subtle color */
+            left: 55%;
+            font-size: 10px; /* Adjust size as needed */
+                                                                            
+        }                                                   
+                         
+        
+        .small-text {
+            font-size: 9px;
+            font-style: italic;             
+            margin-top: 0;
+            padding-top: 0; 
+            padding-left: 85px;                                        
+        }
+        /* ✅ Fine Line Frames - No Fill, Just Borders */
+        .frame {
+            position: absolute;
+            border: 0.1px solid #006B6B; /* Fine line color */
+            border-radius: 15px; /* Rounded corners */
+            background: none; /* No fill */
+            pointer-events: none; /* Ensures it doesn't interfere with user interactions */
+        }
+        /* ✅ Frame for the upper section */
+        .frame-upper {
+            top: 3.3cm;
+            left: 1.3cm;
+            width: 18.3cm;
+            height: 11.6cm;
+        }
+        /* ✅ Frame for the upper section */
+        .frame-lower-left {
+            top: 15.3cm;
+            left: 1.3cm;
+            width: 8.9cm;
+            height: 12.5cm;
+        }
+        /* ✅ Frame for the upper section */
+        .frame-lower-right {
+            top: 15.3cm;
+            left: 10.7cm;
+            width: 8.9cm;
+            height: 12.5cm;
+        }
+        .credit-text {
+            right: 0.5cm;             
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: rotate(270deg) translate(50%, 0);
+            transform-origin: right center;
+            white-space: nowrap;
+            font-size: 10px; /* Adjust size as needed */
+            color: rosybrown; /* Subtle color */
+            font-style: italic; /* Optional for a refined look */
+        }
+        .image-container-bac {
+            position: absolute; /* Allows absolute positioning */
+            top: 25.2cm; /* Adjust the vertical position */
+            left: 52px; /* Adjust the horizontal position */
+            width: 300px; /* Set the width */
+            height: auto; /* Maintain aspect ratio */
+            
+        }
+
+        .image-container-bac img {
+            width: 20%; /* Image will fit the container */
+            height: auto; /* Maintain aspect ratio */
+        } 
+        .image-container-yeast {
+            position: absolute; /* Allows absolute positioning */
+            top: 25.2cm; /* Adjust the vertical position */
+            left: 10.8cm; /* Adjust the horizontal position */
+            width: 300px; /* Set the width */
+            height: auto; /* Maintain aspect ratio */
+            
+        }
+
+        .image-container-yeast img {
+            width: 20%; /* Image will fit the container */
+            height: auto; /* Maintain aspect ratio */
+        }                                                                                        
+                                                                               
+    </style>
 </head>
 <body>
-  <main class="sheet">
-    <header>
-      <a class="qr-link" href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">
-        <img class="qr" src="assets/custom_gpt_qr.png" alt="QR code for Dough-Pro">
-        Chat with Dough-Pro
-      </a>
-      <div class="heading">
-        <h1>Citizen Science — Sourdough Report</h1>
-        <div class="partners">
-          <span>HealthFerm Citizen Science</span>
-          <img src="assets/Logo_FSB_original.png" alt="Food Systems Biotechnology">
-          <img src="assets/eth_logo_kurz_pos.png" alt="ETH Zurich">
+                         
+                                             
+    <div class="header-bar">
+        <div class="header-date">HealthFerm Citizen Science</div>
+        <div class="logo-container">
+            <img src="assets/Logo_FSB_original.png" alt="Logo 1" class="header-logo">
+            <img src="assets/eth_logo_kurz_pos.png" alt="Logo 2" class="header-logo">
         </div>
-      </div>
-      <img class="project-logo" src="assets/HF_logo.png" alt="HealthFerm">
-    </header>
+    </div>                                    
+    
+    <div class="content-wrapper">                                     
+        <header>
+           
+            <img src="assets/custom_gpt_qr.png" alt="Project Logo" class="logo-2"> 
+            <span>Citizen Science - Sourdough Report</span>
+             <img src="assets/HF_logo.png" alt="Project Logo" class="logo">              
+        </header>
+        <div class="content">
+            <div class="section_1">
+                <p class="figure-header-2">Starter Spotlight: How {{ sourdough_name_5 }} ({{ sample_code }}) Compares Across Europe</p>        
+       
+                <div class="section-layout">
+                         
+                        <div class="left-part">
+                            <strong>Hello Sourdough Enthusiast!</strong>
+                            <p>Discover how <strong>{{ sourdough_name_1 }}</strong> stands out while sharing traits with other sourdoughs across Europe:</p>
 
-    <!-- A–D: contextual comparisons. All PNGs become embedded data URIs. -->
-    <section class="overview panel">
-      <h2>{{ sourdough_name_3 }} ({{ sample_code }}) — meet your reference cohort</h2>
-      <div class="overview-top">
-        <div class="intro">
-          <p><strong>Hello Sourdough Enthusiast!</strong></p>
-          <p>Discover how {{ sourdough_name_1 }} compares with other sourdoughs.</p>
-          <p><strong>Relatives:</strong> the six samples with the most similar combined bacterial and yeast profiles.</p>
-          <p><strong>Practices:</strong> compare your feeding routine with cohort and same-flour medians.</p>
-          <p><strong>Characteristics:</strong> explore acidity, age and culturable microbial abundance.</p>
-          <p><strong>Fingerprints:</strong> meet the bacteria and yeasts shaping your sourdough.</p>
-        </div>
-        <figure class="figure">
-          <h3>A) Microbiome relatives</h3>
-          <img src="data:image/png;base64,{{ fig1_A }}" alt="Locations of the cohort, selected sample and closest microbiome relatives">
-        </figure>
-        <figure class="figure">
-          <h3>B) Fermentation practices</h3>
-          <img src="data:image/png;base64,{{ fig1_B }}" alt="Practice values compared with cohort and same-flour medians">
-        </figure>
-      </div>
-      <div class="measurements">
-        <figure class="figure">
-          <h3>C) Acidity and age</h3>
-          <img src="data:image/png;base64,{{ fig2_A }}" alt="Cohort acidity and age distributions, with personal values where measured">
-        </figure>
-        <figure class="figure">
-          <h3>D) Culturable yeast and bacteria</h3>
-          <img src="data:image/png;base64,{{ fig2_B }}" alt="Cohort culturable abundance distributions, with personal values where measured">
-        </figure>
-      </div>
-      <p class="caption"><strong>A)</strong> Relatives are chosen by microbiome similarity, independently of geography; unavailable coordinates are omitted.
-        <strong>B)</strong> Each axis has its own range; the plot is descriptive, not a quality score.
-        <strong>C–D)</strong> Grey histograms show the cohort; orange lines show measured personal values. “Not measured” means no personal value is available. CFU/g describes culturable abundance.</p>
-    </section>
+                            <strong>Sourdough Relatives:</strong>
+                            Which sourdoughs have a microbiome most similar to {{ sourdough_name_1 }}? Find your dough's closest relatives!</p>
 
-    <!-- E–F: marker-specific proportions and shared community class. -->
-    <div class="fingerprints">
-      <section class="fingerprint panel">
-        <h2>{{ sourdough_name_possessive_2 }} bacterial fingerprint</h2>
-        <p class="description">Bacteria contribute to sourdough acidification.</p>
-        <img class="composition" src="data:image/png;base64,{{ fig3_A }}" alt="Bacterial composition: five class means and the personal sample">
-        <p class="caption"><strong>E)</strong> The first five bars show mean bacterial composition in each class; the final bar is your sample. Up to {{ max_display_taxa }} taxa are shown separately; remaining taxa are grouped as “Other taxa”. Each bar totals 100% within bacteria.</p>
-        <p class="summary">{{ sourdough_name_3 }} belongs to <strong>Sourdough Class {{ sample_cluster }}</strong>.
-          In this class, the rounded mean counts are <strong>{{ bac_high_abundant_species }} dominant</strong> (≥5%) and
-          <strong>{{ bac_low_abundant_species }} supporting</strong> (&gt;0% and &lt;5%) bacterial taxa:
-          <strong>{{ bacterial_species_total }} in total</strong>. These are class summaries, not your sample's richness.</p>
-        <p class="indicators"><strong>Class-associated bacteria:</strong> {{ positive_16S_taxa_text }}.</p>
-        <p><strong>Bacteria detected in your sample</strong> (up to eight):</p>
-        <div class="taxa-row">
-          <a href="https://healthferm.eu/healthferm-community/faq"><img class="learn-more" src="assets/learn_more.png" alt="Learn more about your report"></a>
-          <ul class="taxa-list">{{ top_taxa_text_16S | safe }}</ul>
+                            <strong>Fermentation Preferences:</strong>
+                            How does {{ sourdough_name_possessive }} feeding routine compare to other bakers' habits?</p>
+
+                            <strong>Sourdough Characteristics:</strong>
+                            Explore the acidity, age, and microbial abundance of {{ sourdough_name_1 }} and compare to other sourdoughs.</p>
+
+                            <strong>Microbial Composition:</strong>
+                            Who's fermenting away in {{ sourdough_name_1 }}? Meet the bacteria and yeast shaping its unique character!</p>
+
+                        </div>
+                        <div class="middle-part">
+                            <p class="figure-header">A) {{ sourdough_name_possessive_2 }} relatives</p>
+                            <img src="data:image/png;base64,{{ fig1_A }}" alt="Generated Figure">
+                        </div>
+                        <div class="right-part">
+                            <p class="figure-header">B) Fermentation Preferences</p>
+                            <img src="data:image/png;base64,{{ fig1_B }}" alt="Generated Figure">
+                        </div>
+                        
+                </div>
+            </div>
+            
+            <div class="section_2">
+                    
+                         
+                        <div class="bottom-part">
+                            <div class="figure-wrapper">
+                                <p class="figure-header">C) Acidity and Age</p>
+                                <img src="data:image/png;base64,{{ fig2_A }}" alt="Generated Figure">
+                            </div>
+                            <div class="figure-wrapper">
+                                <p class="figure-header">D) Yeast and Bacterial Cell Abundance</p>
+                                <img src="data:image/png;base64,{{ fig2_B }}" alt="Generated Figure">
+                            </div>
+                        </div>
+                        <p class="figure-legend-2">
+                    <b>Figure 1:</b>  
+                    <strong>A)</strong> The closest microbiome-based relatives of {{ sourdough_name_1 }} across Europe.   
+                    <strong>B)</strong> Is your feeding routine aligned with the habits of other sourdough bakers?  
+                    <strong>C)</strong> Explore {{ sourdough_name_possessive }} acidity and age compared to others.  
+                    <strong>D)</strong> How many millions or billions of microorganisms call {{ sourdough_name_1 }} home? Discover whether your sourdough hosts a thriving microbial metropolis or a more modest community.
+                         
+                        </p>
+                    
+            </div>
+                       
+            <div class="section_3">
+                <div class="bottom-part">
+                      
+                        <div class="figure-wrapper">
+                            <p class="figure-header-3">{{ sourdough_name_possessive_2 }} Bacterial Fingerprint</p>
+                            <!-- Text Above the Figure -->
+                            <p class="figure-description">
+                                Bacteria play a primary role in acidification of sourdoughs:
+                            </p>
+                        
+                            <img src="data:image/png;base64,{{ fig3_A }}" alt="Generated Figure">
+                                <p class="figure-legend-3">
+                                    <b>Figure 2:</b>  
+                                    Ever wondered how {{ sourdough_name_possessive }} bacteria compare to others? This visualization showcases bacterial composition across five major sourdough classes, with your own sourdough appearing as the 6th and final bar. Each vertical bar represents a unique bacterial landscape, shaped by fermentation habits, flour types, and environmental factors.  
+                                    
+                                </p>
+                         </div>
+                        
+                        <div class="figure-wrapper">
+                            <p class="figure-header-3">{{ sourdough_name_possessive_2 }} Yeast Fingerprint</p>
+                            <!-- Text Above the Figure -->
+                            <!-- Move the text outside of figure-wrapper -->
+                            <p class="figure-description">
+                                Yeasts are mainly responsible for the leavening of sourdoughs:
+                            </p>
+                            <img class="figure-img-offset" src="data:image/png;base64,{{ fig4_A }}" alt="Generated Figure">
+                                <p class="figure-legend-4">
+                                    <b>Figure 3:</b>  
+                                    A closer look at the yeast residents of {{ sourdough_name_1 }}. This chart breaks down the yeast species composition across five sourdough classes, highlighting your sourdough’s unique profile in the final bar. Different yeast species influence aroma, fermentation speed, and dough texture—how does {{ sourdough_name_1 }} compare?
+                                </p>
+                         </div>
+                    
+                </div>
+                       
+            </div>
+
+                         
+                         
+            <div class="section_4">
+                
+                <div class="section-layout">
+                    <div class="container-text">
+                        <div class="left-text">
+                            <p>
+                                {{ sourdough_name_3 }} belongs to <strong>Sourdough Class {{ sample_cluster }}</strong>, home to an average of <strong>{{ bacterial_species_total }} bacterial species</strong>, each playing an essential role in shaping the fermentation process and flavor profile of the sourdough.
+                                This includes <strong>{{ bac_high_abundant_species }} dominant ‘superstar’ species</strong> driving key metabolic activities and <strong>{{ bac_low_abundant_species }} supporting species</strong> that actively enrich and diversify the microbial ecosystem.<br>
+
+                                Let's take a closer look at the <strong>bacteria thriving in {{ sourdough_name_1 }}</strong>:
+
+                            </p>
+                            
+                        </div>     
+                        <div class="right-text">
+                            <p>
+                                While <strong>Sourdough Class {{ sample_cluster }}</strong> has a characteristic and distinct yeast profile, samples within the same class can vary considerably. Typically, class {{ sample_cluster }} sourdoughs host around <strong>{{ yeast_species_total }} different yeast species</strong>.
+                                This includes <strong>{{ yeast_high_abundant_species }} dominant yeast species</strong> leading the charge and <strong>{{ yeast_low_abundant_species }} subdominant species</strong> significantly adding to the microbial diversity.<br>
+
+                                Let's explore the <strong>yeast community in {{ sourdough_name_1 }}</strong>:
+                            </p>
+                            
+                        </div>
+                    </div>    
+                         
+                        
+                </div>     
+                
+                </div>
+                </div>         
+                <div class="section_5">
+                
+                <div class="section-layout">
+                    <div class="container-text">
+                        <div class="left-text">
+                                             
+                            <ul class="small-text">
+                                <a href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">{{ top_taxa_text_16S | safe }}</a>
+                            </ul>
+                         </div>
+
+                         <div class="right-text">
+
+                         <ul class="small-text">
+                                
+                                <a href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">{{ top_taxa_text_ITS | safe }}</a>
+                            </ul>
+                        </div> 
+                    </div>
+                </div>  
+                 </div>                        
+                <p class="figure-legend-5">
+                    For explanations on graph and result interpretation, please visit our FAQ <a href="https://healthferm.eu/healthferm-community/faq">www.healthferm.eu/healthferm-community/faq</a> and/or the explanatory blog-posts <a href="https://healthferm.eu/news-and-events/blog">www.healthferm.eu/news-and-events/blog</a>.
+                </p>
+            
+            </div>             
         </div>
-      </section>
-      <section class="fingerprint panel">
-        <h2>{{ sourdough_name_possessive_2 }} yeast fingerprint</h2>
-        <p class="description">Yeasts contribute to sourdough leavening.</p>
-        <img class="composition" src="data:image/png;base64,{{ fig4_A }}" alt="Yeast composition: five class means and the personal sample">
-        <p class="caption"><strong>F)</strong> The first five bars show mean yeast composition in each class; the final bar is your sample. Up to {{ max_display_taxa }} taxa are shown separately; remaining taxa are grouped as “Other taxa”. Each bar totals 100% within yeasts.</p>
-        <p class="summary">Your sample's shared bacterial-and-yeast community class is <strong>{{ sample_cluster }}</strong>.
-          In this class, the rounded mean counts are <strong>{{ yeast_high_abundant_species }} dominant</strong> (≥5%) and
-          <strong>{{ yeast_low_abundant_species }} supporting</strong> (&gt;0% and &lt;5%) yeast taxa:
-          <strong>{{ yeast_species_total }} in total</strong>. Individual samples within the class can differ.</p>
-        <p><strong>Yeasts detected in your sample</strong> (up to eight):</p>
-        <div class="taxa-row">
-          <a href="https://healthferm.eu/healthferm-community/faq"><img class="learn-more" src="assets/learn_more.png" alt="Learn more about your report"></a>
-          <ul class="taxa-list">{{ top_taxa_text_ITS | safe }}</ul>
-        </div>
-      </section>
-    </div>
+    <!-- ✅ Overlay Fine Line Frames (Positioned Above Everything) -->
+    <div class="frame frame-upper"></div>
+    <div class="frame frame-lower-left"></div>  
+    <div class="frame frame-lower-right"></div>                                        
     <footer>
-      <p>Questions? Visit the <a href="https://healthferm.eu/healthferm-community/faq">HealthFerm FAQ</a>,
-        <a href="https://healthferm.eu/news-and-events/blog">explanatory blog posts</a>, or optional <a href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">Dough-Pro assistant</a>.</p>
-      <p>Thanks for participating! HealthFerm • Report code: {{ sample_code }} • Original report concept: Annina R. Meyer, ETH Zurich.</p>
+       ✨🦠 Thanks for participating! Keep feeding your sourdough and let the fermentation magic continue! 🦠✨
     </footer>
-  </main>
+    <footer-2>
+        © 2025, doughcumented by Annina R. Meyer, ETH Zurich, Switzerland
+    </footer-2>                     
+    <header-qr>
+        
+        <a href="https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro">Chat with <strong>Dough-Pro</strong> !</a>                
+    </header-qr>
+    <div class="image-container-bac">
+        <img src="assets/learn_more.png" alt="Sample Image">
+    </div>   
+    <div class="image-container-yeast">
+        <img src="assets/learn_more.png" alt="Sample Image">
+    </div>
+    
+                                                                
 </body>
 </html>

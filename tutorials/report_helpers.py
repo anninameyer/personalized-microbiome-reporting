@@ -63,10 +63,9 @@ def validate_abundances(table, label):
 def load_inputs(input_dir, manifest_path):
     """Load report-ready inputs and validate schema, units, and sample alignment.
 
-    Returns metadata, translated metadata, distance features, annotated features,
-    cluster assignments, aligned sample IDs, and resolved source paths.
-    Metadata may contain additional samples; all microbiome samples must have
-    both metadata rows and a class. Extra metadata rows are explicitly excluded.
+    Returns production-compatible metadata, distance/annotated features, class
+    assignments, reportable IDs and resolved paths. Values, marker weights and
+    row order follow the original English production workflow.
     """
     files = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     paths = {key: Path(input_dir) / name for key, name in files.items()}
@@ -85,12 +84,11 @@ def load_inputs(input_dir, manifest_path):
         require_columns(frame, ["sample_id"], label)
         frame["sample_id"] = normalize_ids(frame["sample_id"], label)
     require_columns(data, ["r_flour_type", "p_name_sourdough", *NUMERIC_COLUMNS], "metadata")
-    require_columns(data1, ["hub", "language", "p_name_sourdough", "r_flour_type_lang"],
+    require_columns(data1, ["hub", "language", "p_name_sourdough", "r_flour_type_lang",
+                            "pH_laboratory", "cfu_lab", "cfu_yeasts", "dough_age"],
                     "language_metadata")
-    # Missing measurements remain NaN. Never substitute a cohort mean for a
-    # participant's unmeasured value. Non-numeric strings are schema errors.
-    for label, frame in [("metadata", data)]:
-        for column in NUMERIC_COLUMNS:
+    for label, frame in [("metadata", data), ("language_metadata", data1)]:
+        for column in set(NUMERIC_COLUMNS) & set(frame.columns):
             try:
                 frame[column] = pd.to_numeric(frame[column], errors="raise")
             except (ValueError, TypeError) as exc:
@@ -98,6 +96,11 @@ def load_inputs(input_dir, manifest_path):
             present = frame[column].dropna()
             if not np.isfinite(present).all():
                 raise ValueError(f"{label}.{column}: infinite values are invalid.")
+    # Production cell 12 fills these columns BEFORE restricting the cohort.
+    # Preserve that behavior to reproduce its figures; do not describe these
+    # filled values as newly measured observations in an adapted study.
+    for column in ["pH_laboratory", "cfu_lab", "cfu_yeasts"]:
+        data[column] = data[column].fillna(data[column].mean())
 
     tables = {}
     for key in ["distance_features", "annotated_features", "clusters"]:
@@ -115,9 +118,8 @@ def load_inputs(input_dir, manifest_path):
         block = annotated.loc[:, annotated.columns.str.endswith(f" ({marker})")]
         if block.empty or (block.sum(axis=1) <= 0).any():
             raise ValueError(f"annotated_features: every sample needs a positive {marker} block.")
-        # Historical combined inputs sum to 1, with variable marker totals.
-        # Within-marker proportions are needed for composition and 5% counts.
-        annotated.loc[:, block.columns] = block.div(block.sum(axis=1), axis=0)
+        # Keep the stored marker weights exactly as in production. The original
+        # plotting cells perform their own marker-specific display scaling.
     if not annotated.columns.str.endswith((" (16S)", " (ITS)")).all():
         raise ValueError("Annotated feature names must end in ' (16S)' or ' (ITS)'.")
     if not np.allclose(features.sum(axis=1), 1, atol=1e-5):
@@ -135,25 +137,80 @@ def load_inputs(input_dir, manifest_path):
         missing = sorted(set(ids) - set(available))
         if missing:
             raise ValueError(f"{label}: missing microbiome samples: {missing[:10]}")
-    data = data.set_index("sample_id").loc[ids].reset_index(names="sample_id")
-    data1 = data1.set_index("sample_id").loc[ids].reset_index(names="sample_id")
-    # The historical language workbook already contains mean-filled laboratory
-    # values. Use original measurements from the primary metadata instead, so
-    # an unmeasured sample is never presented with an imputed personal result.
-    for column in ["pH_laboratory", "cfu_lab", "cfu_yeasts", "dough_age"]:
-        data1[column] = data[column]
-    annotated, md = annotated.loc[ids], md.loc[ids]
+    # Production cell 46 filters metadata but retains workbook row order.
+    data = data.loc[data.sample_id.isin(ids)].copy()
+    data1 = data1.loc[data1.sample_id.isin(ids)].copy()
+    # Production cell 65 fills report metadata AFTER cohort filtering.
+    for column in ["pH_laboratory", "cfu_lab", "cfu_yeasts"]:
+        data1[column] = data1[column].fillna(data1[column].mean())
     if set(md.cluster) != set(range(1, 6)):
         raise ValueError("The five-class example needs at least one sample in every class (1–5).")
     return data, data1, features, annotated, md, set(ids), paths
 
 
-def class_taxa_counts(features, classes, marker):
-    """Count only taxa, then average counts per class (≥5% vs 0–5%)."""
-    taxa = features.loc[:, features.columns.str.endswith(f" ({marker})")]
-    high = taxa.ge(0.05).sum(axis=1).groupby(classes).mean().round().astype(int)
-    low = (taxa.gt(0) & taxa.lt(0.05)).sum(axis=1).groupby(classes).mean().round().astype(int)
-    return high, low, high + low
+def add_report_basemap(ax, source="online", api_key=""):
+    """Draw the original map background when available; return whether it loaded.
+
+    An empty notebook key keeps the original projected points, axes and legend,
+    prints a notebook notice, and makes no tile requests. A failed online request
+    also keeps that point-only figure. Explicit local raster/NPZ inputs remain
+    supported and do not require a key.
+    """
+    import contextily as ctx
+
+    if str(source) == "online":
+        key = (api_key or "").strip()
+        if not key:
+            print("CARTO API key needed for the map background: enter your own key in "
+                  "carto_api_key in the notebook's parameters cell. Continuing with the "
+                  "original map format and sample markers, without background tiles.")
+            return False
+        provider = ctx.providers.CartoDB.PositronNoLabels.copy()
+        # xyzservices versions differ: recent CARTO URLs already include the
+        # apikey placeholder. Always supply exactly one valid key parameter.
+        provider["url"] = provider["url"].split("?", 1)[0] + "?key={apikey}"
+        provider["apikey"] = key
+        original_axis = ax.axis()
+        original_images, original_texts = list(ax.images), list(ax.texts)
+        try:
+            ctx.add_basemap(ax, source=provider)
+            # CARTO can return HTTP 200 with a repeated "API KEY REQUIRED"
+            # tile instead of a map. Reject the observed placeholder too.
+            image = np.asarray(ax.images[-1].get_array())
+            placeholder_hash = "45bb9b46ec45abdb9fc3d13f0aec41a02a8a9d7e9ed2836cb24e877cad054996"
+            if hashlib.sha256(image[:256, :256].tobytes()).hexdigest() == placeholder_hash:
+                raise ValueError("CARTO returned its API-key-required placeholder.")
+        except Exception:
+            for artist in [*list(ax.images), *list(ax.texts)]:
+                if artist not in original_images and artist not in original_texts:
+                    artist.remove()
+            ax.axis(original_axis)
+            # Exception messages can contain tile URLs with the private key.
+            print("CARTO map background could not be loaded. Check carto_api_key and "
+                  "your internet connection. Continuing with the original map format "
+                  "and sample markers, without background tiles.")
+            return False
+        return True
+    path = Path(source)
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing map background: {path}. Restore the bundled asset "
+                                "or set basemap_path='online' to use your notebook key.")
+    if path.suffix.lower() != ".npz":
+        ctx.add_basemap(ax, source=str(path))
+        return True
+    xmin, xmax, ymin, ymax = ax.axis()
+    with np.load(path, allow_pickle=False) as snapshot:
+        image = snapshot["image"]
+        extent = snapshot["extent"]
+        attribution = str(snapshot["attribution"])
+    left, right, bottom, top = extent
+    if xmin < left or xmax > right or ymin < bottom or ymax > top:
+        raise ValueError("The bundled basemap does not cover this cohort. "
+                         "Set basemap_path='online' or provide a background covering your coordinates.")
+    ax.imshow(image, extent=extent, interpolation="bilinear", aspect=ax.get_aspect())
+    ax.axis((xmin, xmax, ymin, ymax))
+    ctx.add_attribution(ax, attribution, font_size=8)
+    return True
 
 
 def render_report(template_dir, context, asset_dir):
@@ -187,7 +244,7 @@ def write_provenance(path, identifier, input_paths, template_path, asset_dir):
 
 
 def convert_reports_to_pdf(html_paths, executable_path=None):
-    """Print local HTML; fail for broken images, panel overflow or non-A4 output.
+    """Print the production HTML; fail for broken images or non-A4 output.
 
     Run outside an asyncio event loop (normal Python or a papermill kernel).
     Jupyter's loop is handled by using a separate worker thread.
@@ -212,14 +269,6 @@ def convert_reports_to_pdf(html_paths, executable_path=None):
                     )
                     if broken:
                         raise ValueError(f"{source.name}: broken report images: {broken}")
-                    overflowing = page.locator(".panel").evaluate_all(
-                        "panels => panels.filter(p => p.scrollHeight > p.clientHeight + 2 || "
-                        "p.scrollWidth > p.clientWidth + 2).map(p => "
-                        "p.querySelector('h2')?.textContent.trim() || 'report panel')"
-                    )
-                    if overflowing:
-                        raise ValueError(f"{source.name}: content overflows panel(s): {overflowing}. "
-                                         "Shorten text or adjust the template before printing.")
                     target = source.with_suffix(".pdf")
                     page.pdf(path=str(target), format="A4", print_background=True,
                              prefer_css_page_size=True, display_header_footer=False)

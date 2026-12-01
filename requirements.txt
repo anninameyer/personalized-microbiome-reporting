@@ -1,9 +1,13 @@
-# Tutorial environment: Python 3.11–3.13. No QIIME 2 installation required.
-numpy>=1.26,<3
-pandas>=2.2,<3
-scipy>=1.12,<2
-matplotlib>=3.8,<4
-seaborn>=0.13,<0.14
+# Python 3.10–3.12. Core versions match the original production environment.
+# Matplotlib 3.8.4 is required to preserve its figure sizing/text placement.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.0
+matplotlib==3.8.4
+seaborn==0.13.2
+geopandas>=0.14,<1.2
+shapely>=2,<3
+contextily>=1.6,<2
 Jinja2>=3.1,<4
 openpyxl>=3.1,<4
 papermill>=2.6,<3
