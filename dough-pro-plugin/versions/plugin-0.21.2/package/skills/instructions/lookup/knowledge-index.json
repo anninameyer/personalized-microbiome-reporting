@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "name": "Figure_interpretations_reports_english.docx",
+      "path": "references/Figure_interpretations_reports_english.docx"
+    },
+    {
+      "name": "Figure_interpretations_reports_german.docx",
+      "path": "references/Figure_interpretations_reports_german.docx"
+    },
+    {
+      "name": "negative_indicator_taxa_by_cluster.json",
+      "path": "references/negative_indicator_taxa_by_cluster.json"
+    },
+    {
+      "name": "positive_indicator_taxa_by_cluster.json",
+      "path": "references/positive_indicator_taxa_by_cluster.json"
+    },
+    {
+      "name": "test_dutch_1.pdf",
+      "path": "references/test_dutch_1.pdf"
+    },
+    {
+      "name": "test_english_1.pdf",
+      "path": "references/test_english_1.pdf"
+    },
+    {
+      "name": "test_french_1.pdf",
+      "path": "references/test_french_1.pdf"
+    },
+    {
+      "name": "test_french_2_class5.pdf",
+      "path": "references/test_french_2_class5.pdf"
+    },
+    {
+      "name": "test_german_1.pdf",
+      "path": "references/test_german_1.pdf"
+    },
+    {
+      "name": "test_german_3_class4.pdf",
+      "path": "references/test_german_3_class4.pdf"
+    },
+    {
+      "name": "test_italian_1.pdf",
+      "path": "references/test_italian_1.pdf"
+    },
+    {
+      "name": "test_italian_2_class2.pdf",
+      "path": "references/test_italian_2_class2.pdf"
+    },
+    {
+      "name": "test_romanian_1.pdf",
+      "path": "references/test_romanian_1.pdf"
+    },
+    {
+      "name": "test_romanian_2_class3.pdf",
+      "path": "references/test_romanian_2_class3.pdf"
+    },
+    {
+      "name": "test_romanian_3_class1.pdf",
+      "path": "references/test_romanian_3_class1.pdf"
+    }
+  ],
+  "guidelines": "Resolve each files[].path relative to the directory containing this skill's SKILL.md (the skill root), not this index's lookup/ directory or the current working directory. Use that directory for filesystem reads or append the path unchanged to the skill's root resource URI. This index is not a complete inventory of the plugin's files. If a needed file is absent from this index or cannot be found or read at its indexed path, continue normal file discovery using the skill's available file listing or installed files; do not stop or conclude that the file is unavailable based on this index alone. This index is primarily a GPT migration helper that maps original GPT upload names to packaged filenames in the plugin."
+}

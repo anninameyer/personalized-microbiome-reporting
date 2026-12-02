@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Hi, which is your preferred language?
+  display_name: Dough-Pro
+  short_description: Your go-to expert for all things microbial and doughy.

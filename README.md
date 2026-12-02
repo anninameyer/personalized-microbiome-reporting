@@ -1,72 +1,57 @@
 # Personalized microbiome reporting
 
-A computational workflow for returning personalized HealthFerm sourdough microbiome results to citizen-science participants, with a detailed tutorial for adapting the reports to another project or dataset.
+Generate personalized HealthFerm sourdough microbiome reports from prepared data. The tutorials provide a portable English workflow; the original production notebooks preserve all seven report languages.
 
-**please cite: DOI**
-
-The DOI placeholder will be replaced when the preprint is available.
+**Citation:** publication DOI pending. To identify the exact materials used, record the repository commit.
 
 ## Start with a working report
 
-Download this repository (GitHub **Code → Download ZIP**, then extract it), or clone it. Open a terminal in the repository directory. Use Python 3.10–3.12 (3.12 recommended) (`python3` if your system does not provide a `python` command):
+Download and extract this repository, or clone it. Open a terminal in its root directory. Use **Python 3.10–3.12 (3.12 recommended)**; use `python3` if needed.
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment on macOS/Linux:
+Activate the environment:
 
 ```bash
-source .venv/bin/activate
+source .venv/bin/activate           # macOS/Linux
 ```
-
-Or in Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1          # Windows PowerShell
 ```
 
-The plotting packages are pinned to the original production versions. If you previously created a Python 3.13 environment, create a new environment using Python 3.12 before continuing.
-
-Then install the packages, register the notebook kernel, and install the PDF browser:
+Install dependencies and register the notebook kernel:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m ipykernel install --sys-prefix --name healthferm-reporting --display-name "Python 3 (healthferm-reporting)"
 python -m playwright install chromium
-```
-
-On Linux, missing browser system libraries can be installed with `python -m playwright install --with-deps chromium` (may require administrator privileges). HTML generation needs no browser installation, QIIME 2 environment or chatbot account. To include the original CARTO background, enter your own key in the notebook’s `carto_api_key` parameter. Leaving it empty runs the complete tutorial with the original projected point plot, markers and legend, without background tiles; the notebook prints an explanatory notice.
-
-Launch Jupyter:
-
-```bash
 python -m jupyterlab
 ```
 
-Open [Tutorial 01](tutorials/tutorial_01_reuse_workflow.ipynb), select **Python 3 (healthferm-reporting)** and run all cells. Then open [Tutorial 02](tutorials/tutorial_02_batch_generation_and_pdf_conversion.ipynb), select the same kernel and run all cells to generate two batch reports and their PDFs. Tutorial 02 runs the single-report notebook automatically for each selected sample.
+On Linux, use `python -m playwright install --with-deps chromium` if browser libraries are missing; this may require administrator privileges. Chromium is needed only for PDFs.
 
-Open `tutorials/outputs/single/english/4fed9.html` in a browser. Batch HTML, PDFs and provenance records are in `tutorials/outputs/batch/english/`, with executed sample notebooks in `tutorials/outputs/batch/executed_notebooks/`. Each PDF should be one A4 page. For HTML only, set `convert_pdf = False` in Tutorial 02's parameters cell.
+1. Open [Tutorial 01](tutorials/tutorial_01_reuse_workflow.ipynb), select **Python 3 (healthferm-reporting)**, and **Restart Kernel and Run All Cells**.
+2. Open `tutorials/outputs/single/english/1efe0.html` in a browser.
+3. Run [Tutorial 02](tutorials/tutorial_02_batch_generation_and_pdf_conversion.ipynb) with the same kernel. It generates two batch reports, provenance records and one-page A4 PDFs in `tutorials/outputs/batch/english/`.
 
-## Where things live
+For HTML only, set `convert_pdf = False` in Tutorial 02. Both tutorials run without QIIME 2 or a map key. Enter your own `carto_api_key` to add the original CARTO background; an empty key produces the projected map markers and legend without tiles. Core plotting versions are pinned to preserve the production layout; create a Python 3.12 environment if an existing environment uses Python 3.13 or newer.
 
-| Location | Purpose |
+## Repository guide
+
+| Location | Contents |
 | --- | --- |
-| [Tutorial guide](tutorials/README.md) | Walkthrough, customization, output conventions and troubleshooting. |
-| [Tutorial 01](tutorials/tutorial_01_reuse_workflow.ipynb) | Complete portable English report: inputs → validation → six figures → HTML. |
-| [Tutorial 02](tutorials/tutorial_02_batch_generation_and_pdf_conversion.ipynb) | Metadata selection → batch execution → output checks → actual PDF conversion. |
-| [Input dictionary](tutorials/input_data/README.md) | File roles, sample keys, units, normalization and adaptation examples. |
-| [Report template](tutorials/templates/report_english.html.j2) | Editable report wording, layout, links and print CSS. |
-| [Shared helpers](tutorials/report_helpers.py) | Input validation, class summaries, asset embedding, provenance and PDF conversion. |
-| [Production index](sourdough-production-notebooks/README.md) | Original HTML and batch/PDF notebooks for English, German, Dutch, Romanian, Finnish, French and Italian. |
-| [Dough-Pro documentation](sourdough-production-notebooks/DOUGH_PRO.md) | Original system prompt, referenced knowledge files and reuse guidance. |
+| [Tutorial guide](tutorials/README.md) | Parameters, adaptation, outputs and troubleshooting. |
+| [Input dictionary](tutorials/input_data/README.md) | File roles, sample keys, units and normalization. |
+| [Report template](tutorials/templates/report_english.html.j2) | Original English wording, layout and print CSS. |
+| [Shared helpers](tutorials/report_helpers.py) | Validation, asset embedding, provenance and PDF conversion. |
+| [Production index](sourdough-production-notebooks/README.md) | Seven historical language workflows and the separate feedback-survey analysis. |
+| [Dough-Pro archive](dough-pro-plugin/README.md) | Report-era GPT prompt, successor plugin 0.21.2, knowledge files and demonstration. |
 
-The production notebooks preserve the project-specific workflows and translated reports. They depend on historical paths, upstream files and hand-curated selections; consult their index and annotations before using them. The tutorials provide the portable execution path with bundled inputs. The separate feedback-survey notebook is an analysis, not a report-generation step.
+## Reuse and scope
 
-## Reuse
+Follow the [adaptation guide](tutorials/README.md#adapting-the-workflow-to-your-own-project). Inputs are **preprocessed observations and existing class assignments**: this repository does not process sequencing reads or infer new classes. The English tutorial retains the production plotting blocks and HTML/CSS template. Historical notebooks depend on external inputs and local paths; use the tutorials for a fresh execution.
 
-Start with [the adaptation guide](tutorials/README.md#adapting-the-workflow-to-your-own-project). The workflow consumes **preprocessed** microbiome tables and existing class assignments; it does not process sequencing reads or infer new community classes. The English tutorial retains the original production plotting code and exact HTML/CSS template. Core plotting dependency versions are pinned to the original environment to preserve sizing and text placement. The seven translated production workflows are separate from the tutorials and retain their historical dependencies.
-
-[requirements.txt](requirements.txt) lists the packages needed to run the tutorials. The notebooks check input compatibility and generated outputs as part of execution.
-
-Code is distributed under the [BSD 3-Clause license](LICENSE). HealthFerm, ETH and partner branding and Dough-Pro links identify the original project; replace them when adapting a report for another project.
+Code uses the [BSD 3-Clause license](LICENSE). Replace project branding, links and QR images when adapting reports. Generated reports, caches, environments and maintainer notes are excluded by `.gitignore`.

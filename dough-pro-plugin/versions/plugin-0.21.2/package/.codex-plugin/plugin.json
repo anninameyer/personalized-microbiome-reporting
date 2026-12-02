@@ -1,0 +1,33 @@
+{
+  "interface": {
+    "capabilities": [
+      "Read",
+      "Interactive"
+    ],
+    "category": "Education & Research",
+    "composerIcon": "./assets/dough-pro-icon.png",
+    "defaultPrompt": [
+      "Help me understand my sourdough report.",
+      "Why do bacteria and yeasts have the same sourdough class?",
+      "What does research say about sourdough bread quality?"
+    ],
+    "developerName": "Annina Meyer",
+    "displayName": "Dough-Pro",
+    "logo": "./assets/dough-pro-icon.png",
+    "longDescription": "Meet Dough-Pro, your friendly, science-backed guide to sourdough. Developed within the HealthFerm citizen science project, Dough-Pro helps you understand your personalized sourdough microbiome report, explore fermentation science and learn about your starter. It combines project-specific reference material with access to article metadata and abstracts through PubMed and Europe PMC. Ask in your preferred language for accessible explanations, evidence-based context and verified references. Dough-Pro is an educational assistant; it cannot establish food safety or replace professional advice.",
+    "shortDescription": "Science-backed sourdough guide",
+    "websiteURL": "https://www.healthferm.eu/blog/dough-pro",
+    "supportURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#support",
+    "privacyPolicyURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#privacy",
+    "termsOfServiceURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#terms"
+  },
+  "name": "gpt-eb2abe6736e5222e82c50e4df1805deb",
+  "version": "0.21.2",
+  "description": "Science-backed guidance for understanding HealthFerm sourdough microbiome reports and fermentation research.",
+  "author": {
+    "name": "Annina Meyer"
+  },
+  "keywords": [],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

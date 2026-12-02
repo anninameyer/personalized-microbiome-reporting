@@ -1,2 +1,11 @@
 # Retain the untouched source recording locally; publish only the optimized MP4.
 /how-dough-pro-responds-to-literature-questions.mov
+
+# These are distributed plugin components, not local coding-agent settings.
+# Override the repository-wide ignores only for the preserved package.
+!/versions/plugin-0.21.2/package/.mcp.json
+!/versions/plugin-0.21.2/package/skills/instructions/SKILL.md
+
+# Local manuscript guidance and site/recording maintenance notes.
+/PUBLICATION.md
+/DEMO.md

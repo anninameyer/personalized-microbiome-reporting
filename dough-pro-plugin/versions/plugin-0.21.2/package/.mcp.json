@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "dough-pro-literature": {
+      "type": "streamable-http",
+      "url": "https://dough-pro-literature.meyeanni.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

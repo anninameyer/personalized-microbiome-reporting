@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-02",
+  "reporting_repository": {
+    "url": "https://github.com/anninameyer/personalized-microbiome-reporting",
+    "source_commit_before_organization": "c3fc5a058b480e8902605f8b7daacb657779331b"
+  },
+  "historical_gpt": {
+    "archive_label": "gpt-report-era",
+    "role": "Assistant linked from the original HealthFerm reports; historical prompt preserved unchanged.",
+    "url": "https://chatgpt.com/g/g-67e4694ec434819187e29796da40ebd0-dough-pro",
+    "model": null,
+    "deployment_date_range": null,
+    "files": [
+      {
+        "path": "versions/gpt-report-era/Dough-pro-system-prompt.rtf",
+        "size_bytes": 8322,
+        "sha256": "6c1fb9bc34c6dbc1f1d2c0cd4c04005478a4a97f54edb39652ae94ca4d036fde",
+        "original_repository_path": "sourdough-production-notebooks/Dough-pro-system-prompt.rtf",
+        "preservation": "moved_without_content_changes"
+      },
+      {
+        "path": "versions/gpt-report-era/Dough-pro-system-prompt.txt",
+        "size_bytes": 7861,
+        "sha256": "197fd1d077a5e11a32a71d5929f481d85d34981b3328ca0d1fb44cff49f64358",
+        "original_repository_path": "sourdough-production-notebooks/Dough-pro-system-prompt.txt",
+        "preservation": "moved_without_content_changes"
+      },
+      {
+        "path": "versions/gpt-report-era/assets/custom_gpt_qr.png",
+        "size_bytes": 828,
+        "sha256": "f0ae823853c33ba30face2f2da07315248198697737533609153e908730f4524",
+        "original_repository_path": "tutorials/assets/custom_gpt_qr.png",
+        "preservation": "copied_report_asset_original_retained_for_rendering"
+      },
+      {
+        "path": "versions/gpt-report-era/knowledge/negative_indicator_taxa_by_cluster.json",
+        "size_bytes": 1502,
+        "sha256": "719acfa8bf327e974e58fc4eafed91e7d23ee39225048520e0e392a5e485332c",
+        "original_repository_path": "tutorials/input_data/negative_indicator_taxa_by_cluster.json",
+        "preservation": "copied_at_archiving_historical_content_match_confirmed_by_owner"
+      },
+      {
+        "path": "versions/gpt-report-era/knowledge/positive_indicator_taxa_by_cluster.json",
+        "size_bytes": 2389,
+        "sha256": "e243b5bf20760fec37f934a842748f11508b8a1dbac98eaaf4aad310eb211c11",
+        "original_repository_path": "tutorials/input_data/positive_indicator_taxa_by_cluster.json",
+        "preservation": "copied_at_archiving_historical_content_match_confirmed_by_owner"
+      }
+    ],
+    "model_policy": "Newest model available at the time; no fixed model version was pinned (project owner statement, 2026-12-02).",
+    "complete_original_upload_set_confirmed_by_owner": true,
+    "knowledge_confirmation": {
+      "confirmed_on": "2026-12-02",
+      "source": "Project owner statement",
+      "scope": "Archived knowledge-base contents match the original GPT uploads one-to-one."
+    },
+    "access": {
+      "visibility": "public",
+      "report_recipients": 660,
+      "audience": "All report recipients and non-participants following public links or QR codes.",
+      "recipient_count_is_not_chatbot_usage_count": true
+    },
+    "feedback_collection": {
+      "period": "Continuously from the original GPT first publication.",
+      "channels": [
+        "Survey invitations in chatbot conversations",
+        "HealthFerm webpage",
+        "Report-distribution emails"
+      ],
+      "source": "Project owner statement, 2026-12-02"
+    }
+  },
+  "transition": {
+    "original_gpt_discontinuation_date": "2026-12-11",
+    "date_source": "Project owner statement supplied on 2026-12-02; not a claim about all GPT products."
+  },
+  "successor_plugin": {
+    "name": "gpt-eb2abe6736e5222e82c50e4df1805deb",
+    "display_name": "Dough-Pro",
+    "version": "0.21.2",
+    "archive": {
+      "path": "versions/plugin-0.21.2/Dough-Pro-0.21.2-PUBLIC.zip",
+      "size_bytes": 42890774,
+      "sha256": "c5244d38991404e9187d63c627cedc6e35ab5c797b0ae1709f427fdf43e04b7d",
+      "original_repository_path": "dough-pro-plugin/Dough-Pro-0.21.2-PUBLIC.zip"
+    },
+    "archive_member_files": [
+      {
+        "path": "versions/plugin-0.21.2/package/plugin.json",
+        "size_bytes": 7143,
+        "sha256": "68e3664d37bc35aad979da7ab08369c9a2ecc66f778300765e8de37f620a4f68",
+        "archive_member": "plugin.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/mcp.json",
+        "size_bytes": 360,
+        "sha256": "bf5efb2c5f77af1764dbbcfb6490f60a1894e7ae43d4cbb2ae6c71802601ac4a",
+        "archive_member": "mcp.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/.codex-plugin/plugin.json",
+        "size_bytes": 1821,
+        "sha256": "f3849b78339e910671b865e9713acb6d249ee8465880c19c275d7bd2b734381c",
+        "archive_member": ".codex-plugin/plugin.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/.mcp.json",
+        "size_bytes": 288,
+        "sha256": "8074bb704aea91aa98d2a05deee1658f9a2d0b68488b1a4f88679eecbd82624b",
+        "archive_member": ".mcp.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/assets/dough-pro-icon.png",
+        "size_bytes": 675845,
+        "sha256": "bd3613b791029f564782e6016c796467afd905af6156943bb745169205775777",
+        "archive_member": "assets/dough-pro-icon.png"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/lookup/knowledge-index.json",
+        "size_bytes": 2430,
+        "sha256": "e7d56e54a805792ff3812690c1af127086d74fe86b1f5bc6f36d7641b5622b53",
+        "archive_member": "skills/instructions/lookup/knowledge-index.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/SKILL.md",
+        "size_bytes": 11047,
+        "sha256": "f6c44b25763051d68ff783620c23611e2abe994a41a98f3bedb307835509ab28",
+        "archive_member": "skills/instructions/SKILL.md"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/agents/openai.yaml",
+        "size_bytes": 169,
+        "sha256": "e14e1c273a2d132bd6b7130876328cc3cdfcd62c3e0e1375521515500ebeb818",
+        "archive_member": "skills/instructions/agents/openai.yaml"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_romanian_3_class1.pdf",
+        "size_bytes": 2582001,
+        "sha256": "6365b7fd9737ab8c2182bbdd0d145e9216e92c0b320f2a7e60c7fad01b74ac99",
+        "archive_member": "skills/instructions/references/test_romanian_3_class1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/Figure_interpretations_reports_english.docx",
+        "size_bytes": 9335067,
+        "sha256": "3ef4bd51c1c00d316f465356848da9f56d316b298fde6548ae65e54b17ff3332",
+        "archive_member": "skills/instructions/references/Figure_interpretations_reports_english.docx"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_french_2_class5.pdf",
+        "size_bytes": 2622333,
+        "sha256": "8a3f0d6537793970ca796a2686cc8e4dcd92c8ca0b0227b42f7867e6864d8b3b",
+        "archive_member": "skills/instructions/references/test_french_2_class5.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_romanian_2_class3.pdf",
+        "size_bytes": 2582190,
+        "sha256": "bf3326c55b3ec133789c8afc8ca4c0398ae71ee8004a9f35fd23beccff054538",
+        "archive_member": "skills/instructions/references/test_romanian_2_class3.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/positive_indicator_taxa_by_cluster.json",
+        "size_bytes": 2389,
+        "sha256": "e243b5bf20760fec37f934a842748f11508b8a1dbac98eaaf4aad310eb211c11",
+        "archive_member": "skills/instructions/references/positive_indicator_taxa_by_cluster.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/negative_indicator_taxa_by_cluster.json",
+        "size_bytes": 1502,
+        "sha256": "719acfa8bf327e974e58fc4eafed91e7d23ee39225048520e0e392a5e485332c",
+        "archive_member": "skills/instructions/references/negative_indicator_taxa_by_cluster.json"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_german_1.pdf",
+        "size_bytes": 2567794,
+        "sha256": "621edfd22a569a053cdf7b6e6fb5001779f78e64d39c4570063390ab8d9d1236",
+        "archive_member": "skills/instructions/references/test_german_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_english_1.pdf",
+        "size_bytes": 2603294,
+        "sha256": "e4df6955dc632057370e94865435d69cc84e87df2b6aa3110dfb77595074f30e",
+        "archive_member": "skills/instructions/references/test_english_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/Figure_interpretations_reports_german.docx",
+        "size_bytes": 9722333,
+        "sha256": "e111f5ce5e34de3a6d75204e349587d6a7eae8794e670cc545a55579327472f0",
+        "archive_member": "skills/instructions/references/Figure_interpretations_reports_german.docx"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_italian_2_class2.pdf",
+        "size_bytes": 2587100,
+        "sha256": "1df790d5c46b94eb875479b049aeff1109e1a5aca4e774e921b3ccb74dae9c95",
+        "archive_member": "skills/instructions/references/test_italian_2_class2.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_italian_1.pdf",
+        "size_bytes": 2558953,
+        "sha256": "2c47fdbf15c6ded7befb2877b5b4ad07ed2fd524f1e1dc1e4633fdd1fe52d1c2",
+        "archive_member": "skills/instructions/references/test_italian_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_romanian_1.pdf",
+        "size_bytes": 2562529,
+        "sha256": "8762f9e6e697e96c58b27bf8a7166bd79779bb68f8ea6d6607ec6bacf6b26268",
+        "archive_member": "skills/instructions/references/test_romanian_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_french_1.pdf",
+        "size_bytes": 2550779,
+        "sha256": "2212f822528c570a0f9ce5066724ece98a7dc01c244f0482be245512f2c192f3",
+        "archive_member": "skills/instructions/references/test_french_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_dutch_1.pdf",
+        "size_bytes": 2596141,
+        "sha256": "2531676fca5d6759de4f1726dbad32b9b8d663c8190b0e84dca9db4dabc808c5",
+        "archive_member": "skills/instructions/references/test_dutch_1.pdf"
+      },
+      {
+        "path": "versions/plugin-0.21.2/package/skills/instructions/references/test_german_3_class4.pdf",
+        "size_bytes": 2604799,
+        "sha256": "607c5f039ae378e0aed1cdd1aa7b653260c8e8da8d0e79ed42d431075416fb46",
+        "archive_member": "skills/instructions/references/test_german_3_class4.pdf"
+      }
+    ],
+    "knowledge_counts": {
+      "example_pdfs": 11,
+      "figure_guide_docx": 2,
+      "indicator_json": 2
+    },
+    "original_historical_gpt_upload_identity": "Project owner confirmed on 2026-12-02 that archived knowledge-base contents match original GPT uploads one-to-one. Both indicator JSONs also match the current tutorial copies byte for byte.",
+    "public_approval_verified": false,
+    "host_model": null,
+    "live_service_revision_verified": false,
+    "release_status": {
+      "as_of": "2026-12-02",
+      "status": "Under review by OpenAI",
+      "planned_availability": "Public installation in ChatGPT under the name Dough-Pro after approval.",
+      "source": "Project owner statement"
+    }
+  },
+  "literature_service": {
+    "configured_endpoint": "https://dough-pro-literature.meyeanni.workers.dev/mcp",
+    "transport": "streamable-http",
+    "configured_auth": "none",
+    "source_repository": "https://github.com/anninameyer/pubmed-mcp-server",
+    "inspected_source_commit": "bb99763abc1aa94ec0dac1f172a23b9a758f713e",
+    "server_package_version": "2.12.4",
+    "source_revision_does_not_attest_live_deployment": true,
+    "upstream_repository": "https://github.com/cyanheads/pubmed-mcp-server",
+    "relationship_to_upstream": "Forked and adapted for Dough-Pro, as confirmed by the project owner on 2026-12-02."
+  },
+  "checks": {
+    "zip_crc": "passed",
+    "all_extracted_file_bytes_match_archive": true,
+    "original_prompt_bytes_preserved": true,
+    "rtf_conversion_matches_txt": true,
+    "live_endpoint_checked": false,
+    "plugin_installed_or_published_by_this_organization": false
+  },
+  "unknowns": [
+    "Date-resolved historical model IDs/settings and exact original GPT first-publication date",
+    "Exact source revision running at the configured literature-service endpoint",
+    "Final publication DOI or archival accession"
+  ],
+  "demonstration": {
+    "recorded_on": "2026-12-02",
+    "plugin_version": "0.21.2",
+    "package_matches_archived_zip": true,
+    "source": "Project owner statement, 2026-12-02"
+  }
+}

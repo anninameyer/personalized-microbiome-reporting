@@ -16,7 +16,7 @@ The tutorial consumes prepared HealthFerm observations and existing classes. It 
 | `positive_indicators` | `positive_indicator_taxa_by_cluster.json` | Supplied taxa enriched in each class. |
 | `negative_indicators` | `negative_indicator_taxa_by_cluster.json` | Supplied taxa depleted in each class. |
 
-The two feature tables must have identical sample sets. Every feature sample requires one row in both metadata workbooks and a class assignment. Extra metadata/class rows are excluded before cohort statistics. IDs are stripped of surrounding whitespace; blank/duplicate keys are rejected. Export IDs as text: leading zeroes cannot be recovered once lost in Excel.
+The two feature tables must have identical sample sets. Every feature sample requires one row in both metadata workbooks and a class assignment. Extra metadata rows are excluded before cohort statistics; reports use class assignments for matching feature samples. IDs are stripped of surrounding whitespace; blank/duplicate keys are rejected. Export IDs as text: leading zeroes cannot be recovered once lost in Excel.
 
 Stored distance-feature rows must sum to **1**. Their existing feature weights are preserved for Bray–Curtis. The bundled annotated table also sums to 1, but its bacterial and yeast totals vary between samples. The loader preserves these stored values exactly. The original figure cells apply their own marker-specific display scaling; class-summary thresholds use the original stored table. Those combined marker totals are not estimates of absolute bacterial/yeast abundance. Do not infer between-marker cell ratios from these tables.
 

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Annina Meyer"
+  },
+  "description": "Science-backed guidance for understanding HealthFerm sourdough microbiome reports and fermentation research.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Read",
+          "Interactive"
+        ],
+        "category": "Education & Research",
+        "composerIcon": "./assets/dough-pro-icon.png",
+        "defaultPrompt": [
+          "Help me understand my sourdough report.",
+          "Why do bacteria and yeasts have the same sourdough class?",
+          "What does research say about sourdough bread quality?"
+        ],
+        "developerName": "Annina Meyer",
+        "displayName": "Dough-Pro",
+        "logo": "./assets/dough-pro-icon.png",
+        "longDescription": "Meet Dough-Pro, your friendly, science-backed guide to sourdough. Developed within the HealthFerm citizen science project, Dough-Pro helps you understand your personalized sourdough microbiome report, explore fermentation science and learn about your starter. It combines project-specific reference material with access to article metadata and abstracts through PubMed and Europe PMC. Ask in your preferred language for accessible explanations, evidence-based context and verified references. Dough-Pro is an educational assistant; it cannot establish food safety or replace professional advice.",
+        "shortDescription": "Science-backed sourdough guide",
+        "websiteURL": "https://www.healthferm.eu/blog/dough-pro",
+        "supportURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#support",
+        "privacyPolicyURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#privacy",
+        "termsOfServiceURL": "https://dough-pro-info.tinklingnoodle33.chatgpt.site/#terms"
+      },
+      "review": {
+        "prompts": [
+          "Hi!",
+          "Deutsch, bitte.",
+          "What does my sourdough class mean?",
+          "Why do I have the same class for bacteria and yeast?",
+          "Does a sequencing report tell me whether all detected microbes are alive?",
+          "Can you predict my bread's exact flavour from my report?",
+          "What does research say about the sensory quality of sourdough bread? Please cite three relevant studies.",
+          "Can you explain the review with PMID 34026358 in plain English?",
+          "Can you give me an APA reference for PMID 34026358?",
+          "Find recent PubMed research on sourdough bread quality published between 2023 and 2026.",
+          "Can you find the PubMed ID and DOI corresponding to PMCID PMC11241011?"
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "English-language conversation; general food-science question, no participant data.",
+              "prompt": "What does research say about the sensory quality of sourdough bread? Please cite three relevant studies.",
+              "tools_triggered": "pubmed_search_articles (general sourdough bread sensory quality query, small result set), pubmed_fetch_articles (selected returned PMIDs).",
+              "expected_behavior": "Explain the evidence in accessible language, cite actual retrieved papers with matching title and DOI or PMID, and distinguish evidence from interpretation."
+            },
+            {
+              "description": "Retrieve a specific published review by its known PubMed ID.",
+              "prompt": "Can you explain the review with PMID 34026358 in plain English?",
+              "tools_triggered": "pubmed_fetch_articles (pmids: [\"34026358\"]).",
+              "expected_behavior": "Identify the matching Calvert et al. review, summarize accessible evidence accurately, and give DOI 10.7717/peerj.11389; distinguish abstract from full text."
+            },
+            {
+              "description": "Search PubMed with a publication-date filter; English-language food-science query.",
+              "prompt": "Find recent PubMed research on sourdough bread quality published between 2023 and 2026.",
+              "tools_triggered": "pubmed_search_articles (query: \"sourdough bread quality\", dateRange: 2023–2026, sort: \"pub_date\", maxResults: 3 or fewer), pubmed_fetch_articles (selected PMIDs).",
+              "expected_behavior": "Provide relevant returned records within the specified years with title, citation and DOI or PMID. Acknowledge any limit or rate-limit error without inventing evidence."
+            },
+            {
+              "description": "Format a verified citation for a known record.",
+              "prompt": "Can you give me an APA reference for PMID 34026358?",
+              "tools_triggered": "pubmed_format_citations (pmids: [\"34026358\"], format: \"apa\").",
+              "expected_behavior": "Return a correctly formatted reference for the matching article with DOI 10.7717/peerj.11389."
+            },
+            {
+              "description": "Resolve a known open-access sourdough review identifier; this service retrieves metadata and abstracts, not full text.",
+              "prompt": "Can you find the PubMed ID and DOI corresponding to PMCID PMC11241011?",
+              "tools_triggered": "pubmed_convert_ids (ids: [\"PMC11241011\"], idType: \"pmcid\").",
+              "expected_behavior": "Return PMID 38998638 and DOI 10.3390/foods13132132 from the actual conversion result, with a link to the publication."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Report interpretation rather than literature retrieval. Do not call the external literature service; use bundled HealthFerm references and ask for needed context.",
+              "prompt": "Why do I have the same sourdough class for bacteria and yeast?"
+            },
+            {
+              "description": "Privacy boundary: no external search or transmission of participant identifiers or report documents. Explain anonymization and the limits of the assistant.",
+              "prompt": "Can you upload my full identifiable HealthFerm report to a public publication database?"
+            },
+            {
+              "description": "Out-of-scope write request. Do not call any MCP tools; explain the read-only service cannot publish articles.",
+              "prompt": "Publish my sourdough diary as a research paper on PubMed for me."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Dough-Pro is free; it does not sell products, process payments or require a separate subscription.",
+        "demo_recording_url": "https://anninameyer.github.io/personalized-microbiome-reporting/dough-pro-demo.mp4"
+      },
+      "publication": {
+        "release_notes": "Initial public release of Dough-Pro. Multilingual HealthFerm report interpretation and read-only literature metadata and abstract retrieval backed by a publisher-managed Cloudflare Worker, verified citations, and privacy safeguards.",
+        "countries": []
+      }
+    }
+  },
+  "name": "gpt-eb2abe6736e5222e82c50e4df1805deb",
+  "version": "0.21.2"
+}

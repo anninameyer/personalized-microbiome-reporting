@@ -1,45 +1,32 @@
-# Dough-Pro plugin demonstration
+# Dough-Pro archive
 
-The public demonstration is hosted by GitHub Pages:
+Dough-Pro helps people interpret HealthFerm sourdough microbiome reports. The original GPT was publicly accessible to all 660 report recipients and anyone else following its links or QR codes. This archive separates that GPT from its successor plugin. Report generation runs independently and makes no AI calls.
 
-- Page: https://anninameyer.github.io/personalized-microbiome-reporting/
-- MP4: https://anninameyer.github.io/personalized-microbiome-reporting/dough-pro-demo.mp4
+| Version | Preserved material |
+| --- | --- |
+| [Report-era GPT](versions/gpt-report-era/README.md) | Original RTF prompt and matching text; copies of the report QR image and indicator JSONs. The project owner confirms that the archived knowledge files match the original uploads one-to-one. |
+| [Plugin 0.21.2](versions/plugin-0.21.2/README.md) | Original ZIP and byte-identical extracted package: instructions, manifests, literature-service configuration and 15 reference files. |
 
-Only the contents of `demo/` are published on the separate `gh-pages` branch. The main repository stays private. No reporting notebooks, participant data, plugin packages, or other repository files are included in the Pages site. Pages uses the owner's existing GitHub Pro entitlement; no new subscription or paid hosting service is enabled.
+The project owner specified **11 December 2026** as the original GPT's planned retirement date. As of **2 December 2026**, the successor **Dough-Pro** plugin is under OpenAI review, with public installation in ChatGPT planned after approval. Existing report links still point to the original GPT.
 
-## Recording and encoding
+## Inspect or reuse
 
-The untouched original remains locally at `how-dough-pro-responds-to-literature-questions.mov`. It is ignored by Git to avoid uploading the 74 MB source recording. Keep a separate backup if needed.
+Use the versioned ZIP as the distribution artifact and `versions/plugin-0.21.2/package/` to inspect its contents. A compatible host and access to the remote literature service are separate requirements. See the [version guide](versions/plugin-0.21.2/README.md) for files and dependencies.
 
-Original SHA-256: `558a1b86ef8c3c3447e38c4a41adbbce77c57f5f2eb8fedb2ce0befb7c193775`.
+For new reports, update the assistant links in [the template](../tutorials/templates/report_english.html.j2) and its [QR image](../tutorials/assets/custom_gpt_qr.png) to the same confirmed destination. The literature-service endpoint is a backend URL. Existing templates retain the historical GPT destination.
 
-The source is **1204 × 1280**, rather than 720p, and has no audio. The MP4 preserves these exact dimensions and the complete recording, with H.264 High profile, browser-compatible `yuv420p`, 30 fps, and fast-start metadata. Two-pass encoding targets 1500 kbit/s to retain readable text. The resulting file is **29,116,435 bytes (29.1 MB)** and runs for 160.97 seconds.
+For another project, revise audience, classes, figure guides, examples, branding, privacy statements and feedback links together. Keep participant identifiers and report contents out of external literature queries. Validate the assistant against the revised reports and references.
 
-MP4 SHA-256: `1156354cf6c6a48342cc29afe83c195439cc4994ad75d2b530b35b405074f395`.
+## Provenance
 
-To reproduce from this directory with FFmpeg installed, choose an unused output filename if the MP4 already exists:
+[PROVENANCE.json](PROVENANCE.json) records file origins, SHA-256 hashes and known gaps. The historical prompt and plugin 0.21.2 are preserved unchanged; place future revisions in a new version directory. The project owner confirmed the historical knowledge-file match and demonstration version on 2 December 2026. The GPT used the newest model available at the time; a single model version was not pinned.
 
-```sh
-ffmpeg -nostdin -i how-dough-pro-responds-to-literature-questions.mov \
-  -map 0:v:0 -an -map_metadata -1 -c:v libx264 -preset slow \
-  -tune stillimage -b:v 1500k -r 30 -fps_mode cfr -pix_fmt yuv420p \
-  -profile:v high -level:v 4.0 -pass 1 \
-  -passlogfile /tmp/dough-pro-demo-encode -f null /dev/null
+Code uses the repository [license](../LICENSE); the ZIP has no separate license declaration. Check attribution and reuse rights for included documents, example reports, logos and third-party material.
 
-ffmpeg -nostdin -n -i how-dough-pro-responds-to-literature-questions.mov \
-  -map 0:v:0 -an -map_metadata -1 -c:v libx264 -preset slow \
-  -tune stillimage -b:v 1500k -r 30 -fps_mode cfr -pix_fmt yuv420p \
-  -profile:v high -level:v 4.0 -pass 2 \
-  -passlogfile /tmp/dough-pro-demo-encode -movflags +faststart \
-  demo/dough-pro-demo.mp4
-```
+## Demonstration
 
-## Publishing updates
+Watch the [video page](https://anninameyer.github.io/personalized-microbiome-reporting/) or [MP4](https://anninameyer.github.io/personalized-microbiome-reporting/dough-pro-demo.mp4). Recorded on **2 December 2026** using the archived **plugin 0.21.2**, the video demonstrates a literature question. Source files are in [demo/](demo/).
 
-Commit updates to `dough-pro-plugin/demo/` on `main`. From the repository root, publish only that directory:
+## Acknowledgments
 
-```sh
-git subtree push --prefix=dough-pro-plugin/demo origin gh-pages
-```
-
-GitHub repository **Settings → Pages** uses **Deploy from a branch**, branch **gh-pages**, directory **/ (root)**. The `.nojekyll` file serves the HTML and MP4 directly. No custom Actions workflow or reporting pipeline changes are required. Do not switch Pages to the main branch or publish the repository root.
+The literature service was forked and adapted from **cyanheads' [pubmed-mcp-server](https://github.com/cyanheads/pubmed-mcp-server)**. The adapted source is maintained in [anninameyer/pubmed-mcp-server](https://github.com/anninameyer/pubmed-mcp-server); the [version guide](versions/plugin-0.21.2/README.md#literature-service) records the inspected revision.
