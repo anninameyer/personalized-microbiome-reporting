@@ -48,7 +48,7 @@ For HTML only, set `convert_pdf = False` in Tutorial 02. Both tutorials run with
 | [Report template](tutorials/templates/report_english.html.j2) | Original English wording, layout and print CSS. |
 | [Shared helpers](tutorials/report_helpers.py) | Validation, asset embedding, provenance and PDF conversion. |
 | [Production index](sourdough-production-notebooks/README.md) | Seven historical language workflows and the separate feedback-survey analysis. |
-| [Dough-Pro archive](dough-pro-plugin/README.md) | Report-era GPT prompt, successor plugin 0.21.2, knowledge files and demonstration. |
+| [Dough-Pro archive](dough-pro-plugin/README.md) | Report-era GPT prompt, successor plugin 0.21.2, knowledge files and [demo video](https://bokulich-publications.github.io/personalized-microbiome-reporting/). |
 
 ## Reuse and scope
 

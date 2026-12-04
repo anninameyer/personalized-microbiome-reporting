@@ -25,7 +25,15 @@ Code uses the repository [license](../LICENSE); the ZIP has no separate license 
 
 ## Demonstration
 
-Watch the [video page](https://anninameyer.github.io/personalized-microbiome-reporting/) or [MP4](https://anninameyer.github.io/personalized-microbiome-reporting/dough-pro-demo.mp4). Recorded on **2 December 2026** using the archived **plugin 0.21.2**, the video demonstrates a literature question. Source files are in [demo/](demo/).
+Watch the [video page](https://bokulich-publications.github.io/personalized-microbiome-reporting/) or [MP4](https://bokulich-publications.github.io/personalized-microbiome-reporting/dough-pro-demo.mp4). Recorded on **2 December 2026** using the archived **plugin 0.21.2**, the video demonstrates a literature question. Source files are in [demo/](demo/).
+
+### GitHub Pages deployment
+
+The demo is hosted from the root of the `gh-pages` branch. In [Settings → Pages](https://github.com/bokulich-publications/personalized-microbiome-reporting/settings/pages), use **Deploy from a branch**, select **gh-pages**, and select **/ (root)**. See [GitHub's publishing-source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+Keep the source assets in `demo/` on `main`. To publish an update, copy `index.html`, `dough-pro-demo.mp4`, and `.nojekyll` into the root of `gh-pages`, then commit and push that branch. Changes on `main` alone do not update the live demo. The player and MP4 must stay in the same directory because the video links are relative. The page needs no build step.
+
+Check the [Pages deployment runs](https://github.com/bokulich-publications/personalized-microbiome-reporting/actions/workflows/pages/pages-build-deployment) after publishing, then verify the video page and direct MP4 link above. If the repository moves to a different owner or name, update the public links and settings/actions links here to match its new Pages address.
 
 ## Acknowledgments
 
